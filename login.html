@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دخول الطلاب — مستر عطا زكي شحتو</title>
+<meta name="description" content="دخول تجريبي لصفحة الطالب.">
+<meta name="theme-color" content="#0a1d3a">
+<meta property="og:title" content="دخول الطلاب — مستر عطا زكي شحتو">
+<meta property="og:description" content="دخول تجريبي لصفحة الطالب.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1d3a'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23efd992' font-family='serif'%3E%D8%B9%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@400;500;600;700&family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+
+<div class="demo-bar">
+  <span class="demo-bar__dot"></span>
+  <span><strong>نموذج تجريبي غير رسمي</strong> — الموقع ده تصميم مقترح للعرض، ومش تابع رسميًا للمستر عطا زكي شحتو.</span>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="الرئيسية">
+      <span class="brand-seal">ع</span>
+      <span class="brand-text"><strong>مستر عطا زكي شحتو</strong><em>الدراسات الاجتماعية</em></span>
+    </a>
+    <nav class="nav" aria-label="التنقل الأساسي">
+      <a href="index.html">الرئيسية</a>
+      <a href="courses.html">الكورسات</a>
+      <a href="about.html">عن المستر</a>
+      <a href="contact.html">تواصل</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="login.html">دخول الطلاب</a>
+      <a class="btn btn-gold btn-sm" href="courses.html">ابدأ الآن</a>
+      <button class="burger" id="burger" aria-label="القائمة"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <div class="mobile-nav__panel">
+    <button class="mobile-nav__close" id="mobileClose" aria-label="إغلاق">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <a href="index.html">الرئيسية</a>
+    <a href="courses.html">الكورسات</a>
+    <a href="about.html">عن المستر</a>
+    <a href="contact.html">تواصل</a>
+    <a href="login.html">دخول الطلاب</a>
+  </div>
+</div>
+
+<main>
+  <div class="auth-wrap">
+    <div class="auth-card reveal-zoom">
+      <span class="brand-seal">ع</span>
+      <h1>دخول الطلاب</h1>
+      <p>ادخل برقم موبايلك، وهيوصلك كود للتحقق.</p>
+
+      <div class="auth-steps">
+        <span class="auth-step is-on" id="st1"></span>
+        <span class="auth-step" id="st2"></span>
+      </div>
+
+      <form id="step1">
+        <div class="field" id="f-phone">
+          <label for="phone">رقم الموبايل</label>
+          <input id="phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:end" autocomplete="tel">
+          <span class="field__err">اكتب رقم موبايل مصري صحيح (11 رقم).</span>
+        </div>
+        <button class="btn btn-gold btn-block" type="submit">التالي</button>
+      </form>
+
+      <form id="step2" class="is-step-hidden">
+        <div class="field">
+          <label>كود التحقق</label>
+          <div class="otp-row" id="otp">
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="رقم 1">
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="رقم 2">
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="رقم 3">
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="رقم 4">
+          </div>
+          <span class="field__err" id="otpErr" style="display:none">اكتب الأربع أرقام.</span>
+        </div>
+        <button class="btn btn-gold btn-block" type="submit">دخول</button>
+        <a class="auth-back" href="#" id="back">تغيير الرقم</a>
+      </form>
+
+      <div class="auth-demo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <span>ده دخول تجريبي: أي رقم صحيح وأي 4 أرقام هتعدّي. مفيش بيانات حقيقية بتتسجل.</span>
+      </div>
+
+      <a class="auth-back" href="index.html">رجوع للرئيسية</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-seal">ع</span>
+          <span class="brand-text"><strong>مستر عطا زكي شحتو</strong><em>الدراسات الاجتماعية</em></span>
+        </a>
+        <p>تاريخ وجغرافيا بشرح مبسّط لكل الصفوف، من الرابع الابتدائي للثالث الثانوي.</p>
+        <div class="social-row">
+          <a class="social-btn" href="https://www.youtube.com/@atazaky" target="_blank" rel="noopener" aria-label="يوتيوب">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM9.8 15.5v-7l6 3.5-6 3.5z"/></svg>
+          </a>
+          <a class="social-btn" href="https://t.me/atazaky" target="_blank" rel="noopener" aria-label="تليجرام">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.4 1.4 11.9c-1-.3-1-1 .2-1.5l19.1-7.4c.9-.3 1.6.2 1.2 1.3z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>الصفوف</h4>
+        <a href="courses.html?grade=p4">الرابع الابتدائي</a>
+        <a href="courses.html?grade=prep1">الأول الإعدادي</a>
+        <a href="courses.html?grade=prep2">الثاني الإعدادي</a>
+        <a href="courses.html?grade=prep3">الثالث الإعدادي</a>
+        <a href="courses.html?grade=sec1">الأول الثانوي</a>
+      </div>
+      <div class="footer-col">
+        <h4>الموقع</h4>
+        <a href="index.html">الرئيسية</a>
+        <a href="courses.html">الكورسات</a>
+        <a href="about.html">عن المستر</a>
+        <a href="contact.html">تواصل</a>
+        <a href="login.html">دخول الطلاب</a>
+      </div>
+      <div class="footer-col">
+        <h4>تواصل</h4>
+        <a href="https://www.youtube.com/@atazaky" target="_blank" rel="noopener">يوتيوب — @atazaky</a>
+        <a href="https://t.me/atazaky" target="_blank" rel="noopener">تليجرام — t.me/atazaky</a>
+        <a href="contact.html">نموذج التواصل</a>
+      </div>
+    </div>
+
+    <div class="footer-demo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+      <span><strong>تنبيه:</strong> ده نموذج تجريبي غير رسمي، اتعمل للعرض فقط. المحتوى والأرقام مأخوذة من قناة المستر على يوتيوب، والموقع مش تابع له رسميًا ولا بيمثّله.</span>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> مستر عطا زكي شحتو — نموذج تجريبي.</span>
+      <a class="credit" href="https://wa.me/201147729020" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7"/><path d="M21 3l-9 9"/><path d="M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>
+        تصميم وتطوير <strong>أحمد حسن</strong>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script>var y=document.getElementById('year'); if(y) y.textContent=new Date().getFullYear();</script>
+
+<script>
+(function(){
+  const s1 = document.getElementById('step1');
+  const s2 = document.getElementById('step2');
+  const phone = document.getElementById('phone');
+  const st1 = document.getElementById('st1');
+  const st2 = document.getElementById('st2');
+  const otp = Array.from(document.querySelectorAll('#otp input'));
+  const otpErr = document.getElementById('otpErr');
+  let number = '';
+
+  s1.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = phone.value.replace(/\s|-/g, '');
+    const ok = /^(01)[0-9]{9}$/.test(v);
+    document.getElementById('f-phone').classList.toggle('has-error', !ok);
+    if (!ok) { phone.focus(); return; }
+    number = v;
+    s1.classList.add('is-step-hidden');
+    s2.classList.remove('is-step-hidden');
+    st2.classList.add('is-on');
+    otp[0].focus();
+    window.showToast('كود تجريبي: اكتب أي 4 أرقام');
+  });
+
+  document.getElementById('back').addEventListener('click', (e) => {
+    e.preventDefault();
+    s2.classList.add('is-step-hidden');
+    s1.classList.remove('is-step-hidden');
+    st2.classList.remove('is-on');
+  });
+
+  otp.forEach((inp, i) => {
+    inp.addEventListener('input', () => {
+      inp.value = inp.value.replace(/[^0-9]/g, '').slice(0, 1);
+      if (inp.value && i < otp.length - 1) otp[i + 1].focus();
+    });
+    inp.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Backspace' && !inp.value && i > 0) otp[i - 1].focus();
+    });
+  });
+
+  s2.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const code = otp.map(x => x.value).join('');
+    if (code.length < 4) { otpErr.style.display = 'block'; return; }
+    otpErr.style.display = 'none';
+    try {
+      sessionStorage.setItem('ata_student', JSON.stringify({ phone: number, at: Date.now() }));
+    } catch (err) {}
+    window.location.href = 'welcome.html';
+  });
+})();
+</script>
+
+</body>
+</html>

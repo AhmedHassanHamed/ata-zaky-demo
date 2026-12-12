@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الكورسات والحصص — مستر عطا زكي شحتو</title>
+<meta name="description" content="كل حصص الدراسات الاجتماعية لمستر عطا زكي شحتو، مرتبة بالصف: من الرابع الابتدائي للثالث الثانوي.">
+<meta name="theme-color" content="#0a1d3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1d3a'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23efd992' font-family='serif'%3E%D8%B9%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@400;500;600;700&family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+
+<div class="demo-bar">
+  <span class="demo-bar__dot"></span>
+  <span><strong>نموذج تجريبي غير رسمي</strong> — الموقع ده تصميم مقترح للعرض، ومش تابع رسميًا للمستر عطا زكي شحتو.</span>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="الرئيسية">
+      <span class="brand-seal">ع</span>
+      <span class="brand-text"><strong>مستر عطا زكي شحتو</strong><em>الدراسات الاجتماعية</em></span>
+    </a>
+    <nav class="nav" aria-label="التنقل الأساسي">
+      <a href="index.html">الرئيسية</a>
+      <a href="courses.html" aria-current="page">الكورسات</a>
+      <a href="about.html">عن المستر</a>
+      <a href="contact.html">تواصل</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="login.html">دخول الطلاب</a>
+      <a class="btn btn-gold btn-sm" href="#filters">اختار صفك</a>
+      <button class="burger" id="burger" aria-label="القائمة"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <div class="mobile-nav__panel">
+    <button class="mobile-nav__close" id="mobileClose" aria-label="إغلاق">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <a href="index.html">الرئيسية</a>
+    <a href="courses.html">الكورسات</a>
+    <a href="about.html">عن المستر</a>
+    <a href="contact.html">تواصل</a>
+    <a href="login.html">دخول الطلاب</a>
+  </div>
+</div>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap page-hero__inner">
+      <nav class="crumbs" aria-label="مسار الصفحة">
+        <a href="index.html">الرئيسية</a>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        <span>الكورسات</span>
+      </nav>
+      <h1>كل الحصص، مرتبة على صفك</h1>
+      <p>حصص كاملة من منهج الدراسات الاجتماعية — تاريخ وجغرافيا — من الرابع الابتدائي للثالث الثانوي. اختار الصف، أو دوّر باسم الدرس.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight bg-paper" id="filters" style="padding-top:0">
+    <div class="wrap">
+      <div class="filters">
+        <div class="filters__card">
+          <div class="chips" id="chips" role="group" aria-label="فلترة بالصف">
+            <button class="chip is-active" data-grade="all">كل الصفوف</button>
+          </div>
+          <div class="search">
+            <input type="search" id="q" placeholder="دوّر باسم الدرس أو الموضوع…" aria-label="بحث في الحصص">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-line">
+        <span>النتايج: <strong id="count">0</strong> حصة</span>
+        <button class="link-arrow" id="reset" type="button" style="background:none;border:0;padding:0">
+          صفّي الفلتر
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        </button>
+      </div>
+
+      <div class="course-grid" id="grid"></div>
+      <noscript><p class="muted">لازم تشغّل الجافاسكريبت عشان تشوف قايمة الحصص.</p></noscript>
+    </div>
+  </section>
+
+  <section class="section bg-paper" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <div class="cta-band__body">
+          <span class="eyebrow" style="color:var(--gold-300)">مش لاقي درسك؟</span>
+          <h2 style="margin-top:12px">ابعت اسم الدرس وهنعمله</h2>
+          <p>الحصص بتنزل على القناة أول بأول. لو درس ناقص، ابعته على تليجرام أو من صفحة التواصل.</p>
+        </div>
+        <div class="cta-band__actions">
+          <a class="btn btn-gold" href="contact.html">تواصل معانا</a>
+          <a class="btn btn-ghost" href="https://t.me/atazaky" target="_blank" rel="noopener">قناة تليجرام</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-seal">ع</span>
+          <span class="brand-text"><strong>مستر عطا زكي شحتو</strong><em>الدراسات الاجتماعية</em></span>
+        </a>
+        <p>تاريخ وجغرافيا بشرح مبسّط لكل الصفوف، من الرابع الابتدائي للثالث الثانوي.</p>
+        <div class="social-row">
+          <a class="social-btn" href="https://www.youtube.com/@atazaky" target="_blank" rel="noopener" aria-label="يوتيوب">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM9.8 15.5v-7l6 3.5-6 3.5z"/></svg>
+          </a>
+          <a class="social-btn" href="https://t.me/atazaky" target="_blank" rel="noopener" aria-label="تليجرام">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.4 1.4 11.9c-1-.3-1-1 .2-1.5l19.1-7.4c.9-.3 1.6.2 1.2 1.3z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>الصفوف</h4>
+        <a href="courses.html?grade=p4">الرابع الابتدائي</a>
+        <a href="courses.html?grade=prep1">الأول الإعدادي</a>
+        <a href="courses.html?grade=prep2">الثاني الإعدادي</a>
+        <a href="courses.html?grade=prep3">الثالث الإعدادي</a>
+        <a href="courses.html?grade=sec1">الأول الثانوي</a>
+      </div>
+      <div class="footer-col">
+        <h4>الموقع</h4>
+        <a href="index.html">الرئيسية</a>
+        <a href="courses.html">الكورسات</a>
+        <a href="about.html">عن المستر</a>
+        <a href="contact.html">تواصل</a>
+        <a href="login.html">دخول الطلاب</a>
+      </div>
+      <div class="footer-col">
+        <h4>تواصل</h4>
+        <a href="https://www.youtube.com/@atazaky" target="_blank" rel="noopener">يوتيوب — @atazaky</a>
+        <a href="https://t.me/atazaky" target="_blank" rel="noopener">تليجرام — t.me/atazaky</a>
+        <a href="contact.html">نموذج التواصل</a>
+      </div>
+    </div>
+
+    <div class="footer-demo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+      <span><strong>تنبيه:</strong> ده نموذج تجريبي غير رسمي، اتعمل للعرض فقط. المحتوى والأرقام مأخوذة من قناة المستر على يوتيوب، والموقع مش تابع له رسميًا ولا بيمثّله.</span>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> مستر عطا زكي شحتو — نموذج تجريبي.</span>
+      <a class="credit" href="https://wa.me/201147729020" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7"/><path d="M21 3l-9 9"/><path d="M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>
+        تصميم وتطوير <strong>أحمد حسن</strong>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/courses.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+(function(){
+  const grid = document.getElementById('grid');
+  const chips = document.getElementById('chips');
+  const q = document.getElementById('q');
+  const countEl = document.getElementById('count');
+  const reset = document.getElementById('reset');
+  let grade = 'all', term = '';
+
+  STAGES.forEach(s => {
+    const b = document.createElement('button');
+    b.className = 'chip';
+    b.dataset.grade = s.key;
+    b.textContent = s.name;
+    chips.appendChild(b);
+  });
+
+  const card = (c) => `
+    <article class="course-card reveal is-in" data-tilt>
+      <a class="course-card__media" href="course.html?id=${c.id}">
+        <img src="${c.cover}" alt="${c.title}" loading="lazy" width="960" height="540">
+        <span class="badge${c.viewsK >= 2000 ? ' badge--gold' : ''}">${stageShort(c.stageKey)}</span>
+        <span class="course-card__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+      </a>
+      <div class="course-card__body">
+        <div class="course-card__kicker">${c.subject}<span class="dot"></span>${fmtViews(c.viewsK)}</div>
+        <h3><a href="course.html?id=${c.id}">${c.title}</a></h3>
+        <p>${c.blurb}</p>
+        <div class="course-card__foot">
+          <span>${stageName(c.stageKey)}</span>
+          <a class="link-arrow" href="course.html?id=${c.id}">افتح الحصة</a>
+        </div>
+      </div>
+    </article>`;
+
+  function render(){
+    const t = term.trim();
+    const list = COURSES.filter(c => {
+      const okGrade = grade === 'all' || c.stageKey === grade;
+      const okTerm = !t || (c.title + ' ' + c.blurb + ' ' + c.subject + ' ' + stageName(c.stageKey)).includes(t);
+      return okGrade && okTerm;
+    });
+    countEl.textContent = list.length;
+    if (!list.length){
+      grid.innerHTML = '<div class="empty"><h3>مفيش حصص بالفلتر ده</h3><p>جرّب صف تاني أو امسح كلمة البحث.</p></div>';
+      return;
+    }
+    grid.innerHTML = list.map(card).join('');
+  }
+
+  chips.addEventListener('click', (e) => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    grade = b.dataset.grade;
+    Array.from(chips.children).forEach(x => x.classList.toggle('is-active', x === b));
+    syncUrl(); render();
+  });
+  q.addEventListener('input', () => { term = q.value; render(); });
+  reset.addEventListener('click', () => {
+    grade = 'all'; term = ''; q.value = '';
+    Array.from(chips.children).forEach((x,i) => x.classList.toggle('is-active', i === 0));
+    syncUrl(); render();
+  });
+
+  function syncUrl(){
+    const u = new URL(location.href);
+    if (grade === 'all') u.searchParams.delete('grade'); else u.searchParams.set('grade', grade);
+    history.replaceState(null, '', u);
+  }
+
+  const g = new URLSearchParams(location.search).get('grade');
+  if (g && STAGES.some(s => s.key === g)) {
+    grade = g;
+    Array.from(chips.children).forEach(x => x.classList.toggle('is-active', x.dataset.grade === g));
+  }
+  render();
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
